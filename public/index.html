@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Proxy Hub — 个人代理与链式订阅中心</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- 1. Apple Global Nav (44px, Pure Black) -->
+  <header class="a-global-nav">
+    <div class="a-global-nav-inner">
+      <div class="a-brand" role="button" tabindex="0" id="brandHomeBtn">
+        <span class="a-brand-dot" aria-hidden="true"></span>
+        <span>Proxy Hub</span>
+      </div>
+
+      <nav class="a-nav-links" aria-label="主导航">
+        <button type="button" class="a-nav-link active" data-tab="overview">总览与订阅</button>
+        <button type="button" class="a-nav-link" data-tab="residential">住宅 IP</button>
+        <button type="button" class="a-nav-link" data-tab="upstream">前置节点</button>
+        <button type="button" class="a-nav-link" data-tab="rules">网站分流</button>
+      </nav>
+
+      <div class="a-nav-status" id="navStatus">
+        <span class="a-live-dot" aria-hidden="true"></span>
+        <span id="navStatusText">部署机运行中</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- 移动端快捷 Tab 栏 -->
+  <nav class="a-mobile-tabs" aria-label="移动端导航">
+    <button type="button" class="a-mobile-tab active" data-tab="overview">总览订阅</button>
+    <button type="button" class="a-mobile-tab" data-tab="residential">住宅 IP</button>
+    <button type="button" class="a-mobile-tab" data-tab="upstream">前置节点</button>
+    <button type="button" class="a-mobile-tab" data-tab="rules">网站分流</button>
+  </nav>
+
+  <!-- 2. Apple Sub-Nav Frosted (52px, Parchment) -->
+  <div class="a-sub-nav">
+    <div class="a-sub-nav-inner">
+      <h1 class="a-sub-title" id="subNavTitle">总览与订阅</h1>
+      <div class="a-sub-actions">
+        <button type="button" class="a-btn-secondary" id="btnRefreshAllSubs">刷新前置订阅</button>
+        <button type="button" class="a-btn-pill" id="btnQuickAddResidential">+ 添加住宅 IP</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. 页面主体容器 -->
+  <main class="a-body">
+    <section class="a-card a-profile-bar" id="profileBar" aria-label="配置和账号" hidden>
+      <div class="a-profile-select">
+        <label class="a-inline-label" for="profileSelect">当前配置</label>
+        <select class="a-select a-select-compact" id="profileSelect"></select>
+      </div>
+      <div class="a-card-actions">
+        <button type="button" class="a-btn-secondary" id="btnCreateProfile">新建配置</button>
+        <button type="button" class="a-btn-pearl" id="btnRenameProfile">重命名</button>
+        <button type="button" class="a-btn-pearl a-btn-pearl-danger" id="btnDeleteProfile" hidden>删除配置</button>
+      </div>
+      <div class="a-card-actions a-profile-account">
+        <span class="a-inline-label" id="profileUsername"></span>
+        <button type="button" class="a-btn-pearl" id="btnManageAccounts" hidden>账号管理</button>
+        <button type="button" class="a-btn-pearl" id="btnChangePassword">修改密码</button>
+        <button type="button" class="a-btn-pearl" id="btnLogout">退出登录</button>
+      </div>
+    </section>
+    <!-- ==================== TAB 1: 总览与订阅 ==================== -->
+    <section class="tab-panel active" id="panel-overview" aria-label="总览与订阅">
+      <div class="a-dark-hero">
+        <div class="a-dark-eyebrow">一处配置 · 三端自动同步</div>
+        <h2 class="a-dark-title">住宅链式代理，从未如此简单。</h2>
+        <p class="a-dark-desc">
+          平时上网流量不经过部署机。仅在你修改住宅 IP、前置节点或网站分流规则后，在 Mac Clash Verge、iOS Stash 或 Android FlClash 中点击「更新订阅」即可全端同步。
+        </p>
+        <div class="a-chain-flow">
+          <div class="a-chain-node">三端客户端<span>Mac / iOS / Android</span></div>
+          <div class="a-chain-arrow" aria-hidden="true">→</div>
+          <div class="a-chain-node">⚡ 前置中转组<span>VPS 或 Cherry 机场</span></div>
+          <div class="a-chain-arrow" aria-hidden="true">→</div>
+          <div class="a-chain-node">🏠 住宅出口<span>dialer-proxy 自动注入</span></div>
+          <div class="a-chain-arrow" aria-hidden="true">→</div>
+          <div class="a-chain-node">目标网站<span>AI / 指定域名分流</span></div>
+        </div>
+      </div>
+
+      <div class="a-stats-grid" id="overviewStatsGrid">
+        <div class="a-card">
+          <div class="a-stat-label">已启用住宅 IP</div>
+          <div class="a-stat-value" id="statResidential">0</div>
+          <div class="a-stat-sub" id="statResidentialSub">支持自动绑定「⚡ 前置中转」</div>
+        </div>
+        <div class="a-card">
+          <div class="a-stat-label">可用前置节点</div>
+          <div class="a-stat-value" id="statUpstream">0</div>
+          <div class="a-stat-sub" id="statUpstreamSub">0 台自建 VPS + 0 个远程订阅节点</div>
+        </div>
+        <div class="a-card">
+          <div class="a-stat-label">网站分流规则</div>
+          <div class="a-stat-value" id="statRules">0</div>
+          <div class="a-stat-sub" id="statRulesSub">0 组常用预设 + 0 条自定义网站</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="a-section-head">
+          <div>
+            <h2 class="a-section-title">订阅分发链接</h2>
+            <p class="a-section-hint">每套配置使用独立订阅密钥 · 二维码本地离线生成 · 绝不经过第三方接口</p>
+          </div>
+          <div class="a-origin-bar" id="originSwitchWrap">
+            <label for="originSelect" class="a-inline-label">访问地址</label>
+            <select class="a-select a-select-compact" id="originSelect"></select>
+          </div>
+        </div>
+
+        <div class="a-sub-grid" id="subscriptionCards">
+          <!-- 由 app.js 动态渲染 3 张订阅分发卡片 -->
+        </div>
+      </div>
+
+      <div class="a-card a-utility-strip">
+        <div class="a-utility-strip-main">
+          <div class="a-item-title-row">
+            <span class="a-item-name">订阅安全与数据备份</span>
+            <span class="a-pill-proto" id="tokenPreviewBadge">订阅密钥：******</span>
+          </div>
+          <div class="a-item-sub">配置仅保存于本机 ~/.config/proxy-hub/data.json（0600 权限），可重置当前配置的订阅密钥，也可导入或导出 JSON 备份。</div>
+        </div>
+        <div class="a-utility-strip-actions">
+          <button type="button" class="a-btn-pearl" id="btnToggleToken">显示密钥</button>
+          <button type="button" class="a-btn-pearl" id="btnResetToken">重置密钥</button>
+          <button type="button" class="a-btn-pearl" id="btnExportBackup">导出备份</button>
+          <button type="button" class="a-btn-pearl" id="btnImportBackup">导入备份</button>
+          <input type="file" id="importBackupFile" accept=".json,application/json" hidden />
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: 住宅 IP 管理 ==================== -->
+    <section class="tab-panel" id="panel-residential" aria-label="住宅 IP 管理">
+      <div class="a-card">
+        <div class="a-section-head">
+          <div>
+            <h2 class="a-section-title">极速添加住宅 IP</h2>
+            <p class="a-section-hint">支持单条或每行多条批量粘贴，自动识别常见住宅代理格式</p>
+          </div>
+          <span class="a-tag-blue" id="resParseBadge">等待粘贴</span>
+        </div>
+
+        <textarea
+          class="a-textarea"
+          id="resBatchInput"
+          placeholder="直接粘贴住宅代理，自动识别以下任意格式：&#10;154.12.34.56:10800:user01:pass123&#10;user01:pass123@154.12.34.56:10800&#10;socks5://user01:pass123@154.12.34.56:10800&#10;http://user01:pass123@154.12.34.56:8080&#10;154.12.34.56:10800"
+        ></textarea>
+
+        <div class="a-form-row">
+          <select class="a-select" id="resProtocolSelect" aria-label="默认协议">
+            <option value="socks5">默认协议：SOCKS5</option>
+            <option value="http">默认协议：HTTP</option>
+            <option value="https">默认协议：HTTPS (TLS)</option>
+          </select>
+
+          <select class="a-select" id="resDialerSelect" aria-label="链式前置绑定">
+            <option value="group">链式前置：⚡ 前置中转（客户端随时切换）</option>
+            <option value="direct">不使用前置（直连）</option>
+          </select>
+
+          <input
+            type="text"
+            class="a-input"
+            id="resNameInput"
+            placeholder="可选名称（留空自动生成：住宅-IP后两段）"
+          />
+
+          <input
+            type="text"
+            class="a-input a-input-sm"
+            id="resRemarkInput"
+            placeholder="可选备注"
+          />
+
+          <label class="a-checkbox-pill">
+            <input type="checkbox" id="resUdpCheckbox" checked />
+            <span>开启 UDP</span>
+          </label>
+
+          <button type="button" class="a-btn-pill" id="btnAddResidential">解析并添加</button>
+        </div>
+      </div>
+
+      <div class="a-card">
+        <div class="a-section-head">
+          <div>
+            <h2 class="a-section-title" id="resListTitle">已配置的住宅代理（0）</h2>
+            <p class="a-section-hint">支持任意搭配前置节点执行隔离链式测速（验证延迟、下载速率与实际落地出口 IP）</p>
+          </div>
+        </div>
+        <div class="a-list" id="residentialList"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: 前置节点管理 ==================== -->
+    <section class="tab-panel" id="panel-upstream" aria-label="前置节点管理">
+      <div class="a-card">
+        <div class="a-section-head">
+          <div>
+            <h2 class="a-section-title">远程前置订阅（如 Cherry 机场）</h2>
+            <p class="a-section-hint">兼容 Clash YAML 与 Base64 节点列表，自动过滤并合入「⚡ 前置中转」策略组</p>
+          </div>
+          <button type="button" class="a-btn-secondary" id="btnBatchLatency">一键测延迟</button>
+        </div>
+
+        <div class="a-form-grid-sub">
+          <input type="text" class="a-input" id="subNameInput" placeholder="订阅名称（如：Cherry 机场）" />
+          <input type="url" class="a-input" id="subUrlInput" placeholder="粘贴订阅链接 https://..." />
+          <input type="text" class="a-input" id="subIncludeInput" placeholder="包含关键词（如：美国,US,狮城）" />
+          <input type="text" class="a-input" id="subExcludeInput" placeholder="排除关键词（如：过期,剩余,官网）" />
+          <select class="a-select" id="subIntervalSelect" aria-label="自动更新间隔">
+            <option value="360">自动更新：每 6 小时</option>
+            <option value="720">自动更新：每 12 小时</option>
+            <option value="1440">自动更新：每 24 小时</option>
+            <option value="60">自动更新：每 1 小时</option>
+            <option value="0">自动更新：关闭（手动刷新）</option>
+          </select>
+          <button type="button" class="a-btn-pill" id="btnAddRemoteSub">添加并拉取</button>
+        </div>
+
+        <div class="a-list a-list-spaced" id="remoteSubList"></div>
+      </div>
+
+      <div class="a-card">
+        <div class="a-section-head">
+          <div>
+            <h2 class="a-section-title" id="manualUpstreamTitle">手动前置节点（自建 VPS）</h2>
+            <p class="a-section-hint">支持一键粘贴分享链接 / Clash YAML 片段，或通过表单手动填写</p>
+          </div>
+          <div class="a-seg-control" role="tablist" aria-label="手动前置添加方式">
+            <button type="button" class="a-seg-btn active" id="segManualPaste">粘贴导入</button>
+            <button type="button" class="a-seg-btn" id="segManualForm">表单填写</button>
+          </div>
+        </div>
+
+        <div id="manualPastePanel">
+          <textarea
+            class="a-textarea a-textarea-compact"
+            id="manualPasteInput"
+            placeholder="粘贴单条或多条 VPS 分享链接（vless:// / vmess:// / ss:// / trojan:// / hy2:// / tuic:// / socks5:// / http://）或 Clash YAML 节点片段"
+          ></textarea>
+          <div class="a-form-row">
+            <input type="text" class="a-input" id="manualPasteRemark" placeholder="可选备注（如：搬瓦工 DC6 CN2 GIA）" />
+            <button type="button" class="a-btn-pill" id="btnImportManual">导入前置节点</button>
+          </div>
+        </div>
+
+        <div id="manualFormPanel" hidden>
+          <div class="a-form-grid-manual">
+            <input type="text" class="a-input" id="mfName" placeholder="节点名称（如：美国 VPS）" />
+            <select class="a-select" id="mfType" aria-label="协议类型">
+              <option value="socks5">SOCKS5</option>
+              <option value="http">HTTP</option>
+              <option value="trojan">Trojan</option>
+              <option value="ss">Shadowsocks (SS)</option>
+              <option value="vless">VLESS</option>
+              <option value="hysteria2">Hysteria2</option>
+            </select>
+            <input type="text" class="a-input" id="mfServer" placeholder="服务器 IP 或域名" />
+            <input type="number" class="a-input" id="mfPort" placeholder="端口（1-65535）" min="1" max="65535" />
+            <input type="text" class="a-input" id="mfUsername" placeholder="用户名 / 加密方式（可选）" />
+            <input type="text" class="a-input" id="mfSecret" placeholder="密码 / UUID（可选）" />
+            <input type="text" class="a-input" id="mfSni" placeholder="SNI 域名（可选）" />
+            <input type="text" class="a-input" id="mfRemark" placeholder="备注（可选）" />
+          </div>
+          <div class="a-form-row">
+            <label class="a-checkbox-pill">
+              <input type="checkbox" id="mfTls" />
+              <span>启用 TLS</span>
+            </label>
+            <button type="button" class="a-btn-pill" id="btnCreateManualForm">添加节点</button>
+          </div>
+        </div>
+
+        <div class="a-list a-list-spaced" id="manualUpstreamList"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: 网站分流规则 ==================== -->
+    <section class="tab-panel" id="panel-rules" aria-label="网站分流规则">
+      <div class="a-card">
+        <div class="a-section-head">
+          <div>
+            <h2 class="a-section-title">常用网站一键分流</h2>
+            <p class="a-section-hint">无需手写规则，打开开关并选择出口即可同步至聚合订阅与 Stash 覆写</p>
+          </div>
+        </div>
+        <div class="a-rules-grid" id="presetRulesGrid"></div>
+      </div>
+
+      <div class="a-card">
+        <div class="a-section-head">
+          <div>
+            <h2 class="a-section-title" id="customRulesTitle">自定义网站代理（0）</h2>
+            <p class="a-section-hint">粘贴网址、域名、关键词或标准 Clash 规则行（每行一条），优先级高于常用预设与 GEOIP</p>
+          </div>
+        </div>
+
+        <textarea
+          class="a-textarea a-textarea-compact"
+          id="customRuleInput"
+          placeholder="每行一条，支持以下任意形式：&#10;claude.ai&#10;https://stripe.com/dashboard&#10;openai（纯关键词将生成 DOMAIN-KEYWORD）&#10;DOMAIN-SUFFIX,example.com"
+        ></textarea>
+
+        <div class="a-form-row">
+          <select class="a-select" id="customRuleTarget" aria-label="规则出口目标">
+            <option value="🏠 住宅出口">出口：🏠 住宅出口</option>
+            <option value="⚡ 前置中转">出口：⚡ 前置中转</option>
+            <option value="🚀 节点选择">出口：🚀 节点选择</option>
+            <option value="DIRECT">出口：DIRECT 直连</option>
+          </select>
+          <input type="text" class="a-input" id="customRuleRemark" placeholder="可选备注（如：支付后台固定走住宅）" />
+          <button type="button" class="a-btn-pill" id="btnAddCustomRule">添加网站</button>
+        </div>
+
+        <div class="a-list a-list-spaced" id="customRulesList"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 4. Apple Parchment Footer -->
+  <footer class="a-footer">
+    <div class="a-footer-inner">
+      <span id="footerDeployInfo">Proxy Hub · 数据仅存本地 ~/.config/proxy-hub/data.json</span>
+      <span>兼容 Mac Clash Verge · iOS Stash · Android FlClash</span>
+    </div>
+  </footer>
+
+  <!-- ==================== 账号登录层 ==================== -->
+  <div class="a-auth-gate" id="authGate" hidden>
+    <div class="a-auth-card" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+      <div class="a-auth-brand">
+        <span class="a-brand-dot" aria-hidden="true"></span>
+        <span>Proxy Hub</span>
+      </div>
+      <h2 class="a-auth-title" id="authTitle">登录管理面板</h2>
+      <p class="a-auth-desc">管理员用户名为 <code>admin</code>，初始密码沿用部署机的管理密钥。</p>
+      <form class="a-auth-form" id="authLoginForm">
+        <label class="a-inline-label" for="authUsername">用户名</label>
+        <input type="text" class="a-input" id="authUsername" autocomplete="username"
+          autocapitalize="none" spellcheck="false" maxlength="32" required />
+        <label class="a-inline-label" for="authPassword">密码</label>
+        <input type="password" class="a-input" id="authPassword" autocomplete="current-password" required />
+        <div class="a-auth-error" id="authError" hidden></div>
+        <button type="submit" class="a-btn-pill a-auth-submit" id="authSubmitBtn">登录</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== 通用弹窗层 ==================== -->
+  <div class="a-modal-backdrop" id="modalBackdrop" hidden>
+    <div class="a-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="a-modal-head">
+        <h3 class="a-modal-title" id="modalTitle">弹窗</h3>
+        <button type="button" class="a-modal-close" id="modalCloseBtn" aria-label="关闭">×</button>
+      </div>
+      <div class="a-modal-body" id="modalBody"></div>
+      <div class="a-modal-foot" id="modalFoot"></div>
+    </div>
+  </div>
+
+  <!-- Toast 轻提示 -->
+  <div class="a-toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- 本地离线二维码生成库（无任何外部网络请求） -->
+  <script src="/vendor/qrcode.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

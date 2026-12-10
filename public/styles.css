@@ -1,0 +1,1400 @@
+/* =========================================================
+   Proxy Hub — Apple Design System 样式表
+   严格遵循 DESIGN.md Token 与确认高保真设计稿：
+   - 画布与表面色：#ffffff / #f5f5f7 / #fafafc / #272729 / #000000
+   - 单一交互强调色：Action Blue (#0066cc) / Focus (#0071e3) / On-Dark (#2997ff)
+   - 字重严格使用 300 / 400 / 600 / 700（不使用 500）
+   - 无多余装饰渐变，卡片与按钮无重阴影
+   ========================================================= */
+
+:root {
+  --apple-primary: #0066cc;
+  --apple-primary-focus: #0071e3;
+  --apple-primary-on-dark: #2997ff;
+  --apple-ink: #1d1d1f;
+  --apple-ink-80: #333333;
+  --apple-ink-48: #7a7a7a;
+  --apple-divider: #f0f0f0;
+  --apple-hairline: #e0e0e0;
+  --apple-canvas: #ffffff;
+  --apple-parchment: #f5f5f7;
+  --apple-pearl: #fafafc;
+  --apple-tile-1: #272729;
+  --apple-black: #000000;
+  --apple-chip: rgba(210, 210, 215, 0.64);
+  --apple-font-display: "SF Pro Display", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --apple-font-text: "SF Pro Text", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --apple-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  min-height: 100%;
+  background: var(--apple-parchment);
+  color: var(--apple-ink);
+  font-family: var(--apple-font-text);
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.47;
+  letter-spacing: -0.374px;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--apple-primary-focus);
+  outline-offset: 2px;
+}
+
+/* ==================== 1. Global Nav (44px, Pure Black) ==================== */
+.a-global-nav {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  height: 44px;
+  background: var(--apple-black);
+  color: #ffffff;
+  font-size: 12px;
+  letter-spacing: -0.12px;
+}
+
+.a-global-nav-inner {
+  max-width: 1120px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.a-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: #ffffff;
+  font-size: 13px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.a-brand-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: var(--apple-primary-on-dark);
+}
+
+.a-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.a-nav-link {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 12px;
+  font-weight: 400;
+  cursor: pointer;
+  padding: 8px 0;
+  transition: color 0.15s ease;
+}
+
+.a-nav-link:hover,
+.a-nav-link.active {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.a-nav-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #cccccc;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.a-live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: #30d158;
+}
+
+/* ==================== 移动端快捷 Tab 栏 ==================== */
+.a-mobile-tabs {
+  display: none;
+  background: var(--apple-canvas);
+  border-bottom: 1px solid var(--apple-hairline);
+  padding: 8px 12px;
+  gap: 6px;
+  overflow-x: auto;
+}
+
+.a-mobile-tab {
+  flex: 1;
+  min-height: 36px;
+  white-space: nowrap;
+  border: none;
+  background: var(--apple-parchment);
+  color: var(--apple-ink-80);
+  padding: 8px 10px;
+  border-radius: 9999px;
+  font-size: 13px;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.a-mobile-tab.active {
+  background: var(--apple-ink);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* ==================== 2. Sub-Nav Frosted (52px, Parchment) ==================== */
+.a-sub-nav {
+  position: sticky;
+  top: 44px;
+  z-index: 30;
+  min-height: 52px;
+  background: rgba(245, 245, 247, 0.86);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid var(--apple-hairline);
+}
+
+.a-sub-nav-inner {
+  max-width: 1120px;
+  min-height: 52px;
+  margin: 0 auto;
+  padding: 8px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.a-sub-title {
+  font-family: var(--apple-font-display);
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.19;
+  letter-spacing: -0.22px;
+  color: var(--apple-ink);
+}
+
+.a-sub-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* ==================== Apple 按钮体系 ==================== */
+.a-btn-pill {
+  background: var(--apple-primary);
+  color: #ffffff;
+  border: 1px solid transparent;
+  border-radius: 9999px;
+  padding: 8px 18px;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.29;
+  letter-spacing: -0.224px;
+  cursor: pointer;
+  transition: transform 0.12s ease, opacity 0.15s ease;
+  white-space: nowrap;
+}
+
+.a-btn-pill:active {
+  transform: scale(0.95);
+}
+
+.a-btn-pill:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.a-btn-secondary {
+  background: var(--apple-canvas);
+  color: var(--apple-primary);
+  border: 1px solid var(--apple-primary);
+  border-radius: 9999px;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.29;
+  letter-spacing: -0.224px;
+  cursor: pointer;
+  transition: transform 0.12s ease, opacity 0.15s ease;
+  white-space: nowrap;
+}
+
+.a-btn-secondary:active {
+  transform: scale(0.95);
+}
+
+.a-btn-secondary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.a-btn-pearl {
+  background: var(--apple-pearl);
+  color: var(--apple-ink-80);
+  border: 1px solid var(--apple-hairline);
+  border-radius: 11px;
+  padding: 7px 13px;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.29;
+  letter-spacing: -0.18px;
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+  white-space: nowrap;
+}
+
+.a-btn-pearl:active {
+  transform: scale(0.95);
+}
+
+.a-btn-pearl:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.a-btn-pearl-danger {
+  color: #b42318;
+}
+
+.a-btn-dark {
+  background: var(--apple-ink);
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 15px;
+  font-size: 14px;
+  font-weight: 400;
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+
+.a-btn-dark:active {
+  transform: scale(0.95);
+}
+
+/* ==================== 3. 主体布局 ==================== */
+.a-body {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 24px 24px 48px;
+  flex: 1;
+}
+
+.tab-panel {
+  display: none;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.tab-panel.active {
+  display: flex;
+}
+
+/* ==================== 暗色 Hero 卡片 (#272729) ==================== */
+.a-dark-hero {
+  background: var(--apple-tile-1);
+  color: #ffffff;
+  border-radius: 18px;
+  padding: 32px 32px 26px;
+}
+
+.a-dark-eyebrow {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--apple-primary-on-dark);
+  letter-spacing: 0.1px;
+  margin-bottom: 8px;
+}
+
+.a-dark-title {
+  font-family: var(--apple-font-display);
+  font-size: 34px;
+  font-weight: 600;
+  letter-spacing: -0.374px;
+  line-height: 1.14;
+  margin-bottom: 10px;
+}
+
+.a-dark-desc {
+  font-size: 15px;
+  font-weight: 400;
+  color: #cccccc;
+  line-height: 1.5;
+  max-width: 680px;
+  letter-spacing: -0.22px;
+}
+
+.a-chain-flow {
+  margin-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.a-chain-node {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 11px;
+  padding: 9px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.a-chain-node span {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+  color: #cccccc;
+  margin-top: 2px;
+}
+
+.a-chain-arrow {
+  color: var(--apple-primary-on-dark);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* ==================== 统计卡片与 Store Utility 卡片 ==================== */
+.a-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.a-card {
+  background: var(--apple-canvas);
+  border: 1px solid var(--apple-hairline);
+  border-radius: 18px;
+  padding: 24px;
+}
+
+.a-stat-label {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--apple-ink-48);
+  margin-bottom: 6px;
+}
+
+.a-stat-value {
+  font-family: var(--apple-font-display);
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+  line-height: 1.12;
+  color: var(--apple-ink);
+}
+
+.a-stat-sub {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--apple-ink-48);
+  margin-top: 6px;
+}
+
+.a-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.a-section-title {
+  font-family: var(--apple-font-display);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.24px;
+  line-height: 1.2;
+  color: var(--apple-ink);
+}
+
+.a-section-hint {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--apple-ink-48);
+  margin-top: 3px;
+}
+
+/* ==================== 订阅分发卡片 ==================== */
+.a-origin-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  margin-left: auto;
+}
+
+.a-origin-bar .a-select {
+  min-width: 0;
+  text-overflow: ellipsis;
+}
+
+.a-inline-label {
+  font-size: 13px;
+  color: var(--apple-ink-48);
+  white-space: nowrap;
+}
+
+.a-sub-grid {
+  display: grid;
+  /* 允许列宽小于链接的固有宽度，让省略号在卡片内生效。 */
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.a-sub-card {
+  background: var(--apple-canvas);
+  border: 1px solid var(--apple-hairline);
+  border-radius: 18px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.a-sub-card.primary-card {
+  border-color: rgba(0, 102, 204, 0.42);
+}
+
+.a-tag-blue {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--apple-primary);
+  background: rgba(0, 102, 204, 0.08);
+  padding: 3px 10px;
+  border-radius: 9999px;
+  margin-bottom: 8px;
+}
+
+.a-tag-neutral {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--apple-ink-48);
+  background: var(--apple-parchment);
+  padding: 3px 10px;
+  border-radius: 9999px;
+  margin-bottom: 8px;
+}
+
+.a-card-title {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.24;
+  letter-spacing: -0.374px;
+  color: var(--apple-ink);
+  margin-bottom: 6px;
+}
+
+.a-card-desc {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--apple-ink-48);
+  line-height: 1.45;
+}
+
+.a-url-box {
+  background: var(--apple-parchment);
+  border-radius: 10px;
+  padding: 9px 11px;
+  font-family: var(--apple-font-mono);
+  font-size: 12px;
+  color: var(--apple-ink-80);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.a-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.a-utility-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.a-utility-strip-main {
+  min-width: 0;
+  flex: 1 1 20rem;
+  overflow-wrap: anywhere;
+}
+
+/* 空间不足时整组按钮换行，手机端使用两列。 */
+.a-utility-strip-actions {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  gap: 8px;
+  margin-left: auto;
+}
+
+#tokenPreviewBadge {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 639px) {
+  .a-utility-strip-actions {
+    width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ==================== 表单输入控件 ==================== */
+.a-textarea {
+  width: 100%;
+  min-height: 92px;
+  border: 1px solid var(--apple-hairline);
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-family: var(--apple-font-mono);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--apple-ink);
+  background: var(--apple-pearl);
+  resize: vertical;
+  outline: none;
+}
+
+.a-textarea-compact {
+  min-height: 76px;
+}
+
+.a-textarea:focus,
+.a-input:focus,
+.a-select:focus {
+  border-color: var(--apple-primary-focus);
+  background: var(--apple-canvas);
+}
+
+.a-form-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.a-form-grid-sub {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.a-form-grid-manual {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.a-input,
+.a-select {
+  height: 40px;
+  border: 1px solid var(--apple-hairline);
+  border-radius: 10px;
+  padding: 0 12px;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--apple-ink);
+  background: var(--apple-canvas);
+  outline: none;
+}
+
+.a-input {
+  min-width: 0;
+}
+
+.a-select {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* 横向输入行分配剩余宽度，纵向字段保留控件自身的高度。 */
+.a-form-row > .a-input {
+  flex: 1;
+  min-width: min(170px, 100%);
+}
+
+.a-form-row > .a-input-sm {
+  flex: 0.7;
+  min-width: min(130px, 100%);
+}
+
+.a-select-compact {
+  height: 34px;
+  font-size: 13px;
+  padding: 0 10px;
+}
+
+.a-checkbox-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--apple-hairline);
+  border-radius: 10px;
+  background: var(--apple-pearl);
+  font-size: 13px;
+  color: var(--apple-ink-80);
+  cursor: pointer;
+  user-select: none;
+}
+
+/* 分段切换器 */
+.a-seg-control {
+  display: inline-flex;
+  background: var(--apple-parchment);
+  border-radius: 9999px;
+  padding: 3px;
+  gap: 2px;
+}
+
+.a-seg-btn {
+  border: none;
+  background: transparent;
+  color: var(--apple-ink-48);
+  padding: 6px 14px;
+  border-radius: 9999px;
+  font-size: 13px;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.a-seg-btn.active {
+  background: var(--apple-canvas);
+  color: var(--apple-ink);
+  font-weight: 600;
+}
+
+/* ==================== 列表项与状态标签 ==================== */
+.a-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.a-list-spaced {
+  margin-top: 18px;
+}
+
+.a-list-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--apple-divider);
+}
+
+.a-list-item:first-child {
+  padding-top: 0;
+}
+
+.a-list-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.a-list-item.is-disabled .a-item-name,
+.a-list-item.is-disabled .a-item-sub {
+  opacity: 0.52;
+}
+
+.a-item-main {
+  min-width: 0;
+  flex: 1;
+}
+
+.a-item-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.a-item-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--apple-ink);
+  letter-spacing: -0.22px;
+}
+
+.a-item-sub {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--apple-ink-48);
+  margin-top: 4px;
+  font-family: var(--apple-font-mono);
+  word-break: break-all;
+}
+
+.a-item-remark {
+  font-size: 13px;
+  color: var(--apple-ink-48);
+  margin-top: 4px;
+}
+
+.a-pill-chain {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--apple-primary);
+  background: rgba(0, 102, 204, 0.08);
+  padding: 2px 9px;
+  border-radius: 9999px;
+}
+
+.a-pill-proto {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--apple-ink-80);
+  background: var(--apple-parchment);
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+.a-pill-error {
+  font-size: 12px;
+  font-weight: 400;
+  color: #b42318;
+  background: #fef3f2;
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+/* 测速控件与行内测速结果 */
+.a-speed-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.a-speed-select {
+  height: 32px;
+  max-width: 260px;
+  border: 1px solid var(--apple-hairline);
+  border-radius: 8px;
+  padding: 0 10px;
+  font-size: 12px;
+  color: var(--apple-ink-80);
+  background: var(--apple-pearl);
+}
+
+.a-speed-result {
+  font-size: 12px;
+  font-family: var(--apple-font-mono);
+  color: var(--apple-ink-80);
+  background: var(--apple-parchment);
+  padding: 4px 10px;
+  border-radius: 8px;
+}
+
+.a-speed-result.is-error {
+  color: #b42318;
+  background: #fef3f2;
+}
+
+/* 流量指示与测速结果在独立行显示，窄屏可换行。 */
+.a-bandwidth {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--apple-ink-80);
+  font-variant-numeric: tabular-nums;
+}
+
+.a-bandwidth-title {
+  white-space: nowrap;
+}
+
+.a-bandwidth progress {
+  width: 88px;
+  height: 8px;
+  accent-color: var(--apple-primary);
+}
+
+.a-bandwidth-warning {
+  color: #b42318;
+  font-size: 12px;
+}
+
+/* 远程订阅展开节点列表 */
+.a-sub-drawer {
+  margin-top: 12px;
+  padding: 12px 14px;
+  background: var(--apple-pearl);
+  border: 1px solid var(--apple-divider);
+  border-radius: 12px;
+}
+
+.a-sub-node-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--apple-divider);
+}
+
+.a-sub-node-row:first-child {
+  padding-top: 0;
+}
+
+.a-sub-node-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.a-sub-node-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.a-sub-node-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--apple-ink);
+  word-break: break-word;
+}
+
+.a-sub-node-meta {
+  font-size: 12px;
+  font-family: var(--apple-font-mono);
+  color: var(--apple-ink-48);
+  margin-top: 2px;
+}
+
+/* Apple iOS 风格 Toggle 开关 */
+.a-switch {
+  position: relative;
+  width: 44px;
+  height: 26px;
+  border-radius: 9999px;
+  background: #d2d2d7;
+  border: none;
+  cursor: pointer;
+  transition: background 0.18s ease;
+  flex-shrink: 0;
+}
+
+.a-switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: #ffffff;
+  transition: transform 0.18s ease;
+}
+
+.a-switch.on {
+  background: var(--apple-primary);
+}
+
+.a-switch.on::after {
+  transform: translateX(18px);
+}
+
+/* ==================== 网站分流预设网格 ==================== */
+.a-rules-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.a-rule-card {
+  background: var(--apple-pearl);
+  border: 1px solid var(--apple-hairline);
+  border-radius: 14px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.a-rule-card.is-disabled {
+  opacity: 0.6;
+}
+
+.a-rule-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.a-rule-domains {
+  font-size: 12px;
+  color: var(--apple-ink-48);
+  font-family: var(--apple-font-mono);
+  margin-top: 4px;
+}
+
+/* 空状态提示 */
+.a-empty {
+  padding: 28px 16px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--apple-ink-48);
+  background: var(--apple-pearl);
+  border-radius: 12px;
+}
+
+/* ==================== 4. Footer ==================== */
+.a-footer {
+  background: var(--apple-parchment);
+  border-top: 1px solid var(--apple-hairline);
+  padding: 16px 0;
+  font-size: 12px;
+  color: var(--apple-ink-48);
+}
+
+.a-footer-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ==================== 管理密钥登录锁屏层 ==================== */
+.a-auth-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: var(--apple-parchment);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.a-auth-gate[hidden] {
+  display: none;
+}
+
+.a-auth-card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--apple-canvas);
+  border: 1px solid var(--apple-hairline);
+  border-radius: 18px;
+  padding: 32px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.a-auth-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--apple-ink);
+}
+
+.a-auth-title {
+  font-family: var(--apple-font-display);
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.28px;
+  color: var(--apple-ink);
+}
+
+.a-auth-desc {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--apple-ink-48);
+}
+
+.a-auth-desc code {
+  font-family: var(--apple-font-mono);
+  font-size: 12px;
+  background: var(--apple-parchment);
+  color: var(--apple-ink-80);
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+
+.a-auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.a-auth-error {
+  font-size: 13px;
+  color: #b42318;
+  background: #fef3f2;
+  padding: 8px 12px;
+  border-radius: 10px;
+}
+
+.a-auth-submit {
+  width: 100%;
+  padding: 11px 22px;
+}
+
+/* ==================== 通用弹窗 ==================== */
+.a-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(0, 0, 0, 0.42);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.a-modal-backdrop[hidden] {
+  display: none;
+}
+
+.a-modal {
+  width: 100%;
+  max-width: 620px;
+  max-height: 88vh;
+  background: var(--apple-canvas);
+  border: 1px solid var(--apple-hairline);
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.a-modal-head {
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--apple-divider);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.a-modal-title {
+  font-family: var(--apple-font-display);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--apple-ink);
+  overflow-wrap: anywhere;
+}
+
+.a-modal-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 9999px;
+  border: none;
+  background: var(--apple-parchment);
+  color: var(--apple-ink);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.a-modal-body {
+  padding: 20px 22px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.a-modal-foot {
+  padding: 14px 22px;
+  border-top: 1px solid var(--apple-divider);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+
+.a-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+/* 编辑表单的并排字段从标签顶部对齐。 */
+.a-field-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.a-field-grid-address {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
+}
+
+.a-field-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--apple-ink-80);
+}
+
+.a-qr-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 0;
+}
+
+.a-qr-frame {
+  padding: 14px;
+  background: #ffffff;
+  border: 1px solid var(--apple-hairline);
+  border-radius: 14px;
+}
+
+.a-qr-frame svg {
+  display: block;
+  width: 220px;
+  height: 220px;
+}
+
+.a-code-preview {
+  background: var(--apple-parchment);
+  border: 1px solid var(--apple-hairline);
+  border-radius: 12px;
+  padding: 14px;
+  font-family: var(--apple-font-mono);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--apple-ink);
+  white-space: pre;
+  overflow: auto;
+  max-height: 55vh;
+}
+
+/* ==================== Toast 提示 ==================== */
+.a-toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translate(-50%, 10px);
+  background: var(--apple-ink);
+  color: #ffffff;
+  padding: 10px 18px;
+  border-radius: 9999px;
+  font-size: 14px;
+  font-weight: 400;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 120;
+  max-width: calc(100vw - 32px);
+  text-align: center;
+}
+
+.a-toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ==================== 响应式布局 ==================== */
+@media (max-width: 960px) {
+  .a-sub-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .a-form-grid-sub {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .a-form-grid-manual {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .a-modal-backdrop {
+    padding: 12px;
+  }
+
+  .a-modal-head,
+  .a-modal-body,
+  .a-modal-foot {
+    padding-inline: 16px;
+  }
+
+  .a-field-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 833px) {
+  .a-nav-links,
+  .a-nav-status {
+    display: none;
+  }
+
+  .a-mobile-tabs {
+    display: flex;
+    position: sticky;
+    top: 44px;
+    z-index: 35;
+  }
+
+  .a-sub-nav {
+    top: 96px;
+  }
+
+  .a-stats-grid,
+  .a-rules-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .a-global-nav-inner,
+  .a-sub-nav-inner,
+  .a-footer-inner {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .a-body {
+    padding: 16px 16px 36px;
+  }
+
+  .a-card,
+  .a-dark-hero {
+    padding: 18px;
+    border-radius: 16px;
+  }
+
+  .a-dark-title {
+    font-size: 24px;
+  }
+
+  .a-sub-title {
+    font-size: 18px;
+  }
+
+  .a-form-grid-sub,
+  .a-form-grid-manual {
+    grid-template-columns: 1fr;
+  }
+
+  .a-input,
+  .a-select,
+  .a-textarea {
+    font-size: 16px;
+  }
+
+  .a-list-item {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .a-card-actions {
+    justify-content: flex-start;
+  }
+}
+
+/* 配置切换和账号操作在各页面保留同一个入口。 */
+.a-profile-bar,
+.a-profile-select {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.a-profile-bar {
+  margin-bottom: 20px;
+}
+
+.a-profile-select .a-select {
+  width: auto;
+  max-width: min(240px, 65vw);
+}
+
+.a-profile-account {
+  margin-left: auto;
+  overflow-wrap: anywhere;
+}
+
+.a-profile-bar[hidden],
+.a-profile-bar [hidden],
+body[data-account-role="member"] :is(
+  #btnBatchLatency, .a-speed-bar, [data-action="test-manual"], [data-action="test-remote-node"]
+) {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .a-profile-account {
+    margin-left: 0;
+  }
+}
