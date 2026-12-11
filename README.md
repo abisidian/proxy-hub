@@ -55,6 +55,10 @@ HOST=127.0.0.1 npm start
 
 ![住宅 IP 管理页面，显示批量导入和节点前置绑定](docs/screenshots/residential.png)
 
+### 网站分流规则
+
+![网站分流规则页面，显示常用网站预设、出口选择和自定义域名规则](docs/screenshots/rules.png)
+
 ## 部署配置
 
 | 环境变量 | 用途 |
