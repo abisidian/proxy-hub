@@ -39,6 +39,22 @@ HOST=127.0.0.1 npm start
 | Stash 覆写（`.stoverride`） | 把住宅节点、前置中转和分流规则叠加到现有 Stash 配置 |
 | 仅住宅节点集合 | 将住宅节点作为 Proxy Provider 使用。若节点绑定了链式前置，主配置须包含对应的前置中转组或节点 |
 
+## 页面截图
+
+以下截图使用示例数据。
+
+### 总览与订阅
+
+![总览与订阅页面，显示链式代理流程和三种订阅输出](docs/screenshots/overview.png)
+
+### 配置方案
+
+![配置方案页面，显示日常浏览、移动设备和工作环境三套配置](docs/screenshots/profiles.png)
+
+### 住宅 IP 管理
+
+![住宅 IP 管理页面，显示批量导入和节点前置绑定](docs/screenshots/residential.png)
+
 ## 部署配置
 
 | 环境变量 | 用途 |
