@@ -6,9 +6,11 @@
  * 3. Stash 覆写文件（.stoverride）
  */
 
+import { readFileSync } from 'node:fs';
 import yaml from 'js-yaml';
 import { filterProxiesByKeywords } from '../parsers/subscription.js';
 import {
+  BUILTIN_ROUTING_PRESETS,
   formatClashRuleLine,
   mergeRoutingPresets,
   ROUTING_TARGETS,
@@ -43,6 +45,38 @@ const LAN_RULES = [
   'IP-CIDR,100.64.0.0/10,DIRECT,no-resolve',
 ];
 
+// IP 和 DNS 检测由用户配置或最终策略组决定，避免被国内域名表误判为直连。
+const IP_CHECK_FALLBACK_RULES = [
+  ...BUILTIN_ROUTING_PRESETS.find((preset) => preset.id === 'ipcheck').rules,
+  { ruleType: 'DOMAIN-SUFFIX', pattern: 'browserleaks.net' },
+  { ruleType: 'DOMAIN-SUFFIX', pattern: 'browserleaks.org' },
+  { ruleType: 'DOMAIN-SUFFIX', pattern: 'ifconfig.cc' },
+  { ruleType: 'DOMAIN-SUFFIX', pattern: 'ifconfig.co' },
+  { ruleType: 'DOMAIN-SUFFIX', pattern: 'surfshark.com' },
+  { ruleType: 'DOMAIN', pattern: 'whoami.akamai.net' },
+  { ruleType: 'DOMAIN', pattern: 'whatismyip.akamai.com' },
+].map(({ ruleType, pattern }) => `${ruleType},${pattern},${GROUP_NAMES.FINAL}`);
+
+// 快照文件的首段是来源和许可证，完整订阅同时携带该段声明。
+const [CN_DOMAIN_NOTICE, CN_DOMAIN_DATA] = readFileSync(
+  new URL('./cn-domains.list', import.meta.url),
+  'utf8',
+).replace(/\r\n/g, '\n').split('\n\n', 2);
+
+/**
+ * 将随项目发布的国内域名快照转换为三端可以离线加载的 Clash 规则。
+ * 以 +. 开头的条目匹配域名后缀，其余条目只匹配完整域名。
+ */
+function buildCnDomainRules() {
+  return CN_DOMAIN_DATA.trimEnd().split('\n').map((line) => {
+    if (line.startsWith('+.')) {
+      return `DOMAIN-SUFFIX,${line.slice(2)},DIRECT`;
+    }
+    return `DOMAIN,${line},DIRECT`;
+  });
+}
+
+// 保留原有常用站点，同时补充社区维护的国内域名。
 const CN_DIRECT_RULES = [
   'DOMAIN-SUFFIX,cn,DIRECT',
   'DOMAIN-SUFFIX,baidu.com,DIRECT',
@@ -67,6 +101,7 @@ const CN_DIRECT_RULES = [
   'DOMAIN-SUFFIX,bytedance.com,DIRECT',
   'DOMAIN-SUFFIX,apple.com.cn,DIRECT',
   'DOMAIN-SUFFIX,icloud.com.cn,DIRECT',
+  ...buildCnDomainRules(),
   'GEOIP,CN,DIRECT,no-resolve',
 ];
 
@@ -364,12 +399,13 @@ export function generateClashYaml(state, { dns, hosts } = {}) {
       ...LAN_RULES,
       ...customRuleLines,
       ...presetRuleLines,
+      ...IP_CHECK_FALLBACK_RULES,
       ...CN_DIRECT_RULES,
       `MATCH,${GROUP_NAMES.FINAL}`,
     ],
   };
 
-  return dumpYaml(config);
+  return `${CN_DOMAIN_NOTICE}\n\n${dumpYaml(config)}`;
 }
 
 /**

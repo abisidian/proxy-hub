@@ -149,6 +149,7 @@ describe('订阅 YAML 生成与链式注入校验', () => {
   it('生成合法的完整聚合 Clash YAML，含去重、dialer-proxy 注入与分流规则优先级', () => {
     const state = buildSampleState();
     const text = generateClashYaml(state);
+    assert.match(text, /Copyright \(c\) 2018-2019 V2Ray/);
     const doc = yaml.load(text);
 
     assert.equal(doc.mode, 'rule');
@@ -191,11 +192,16 @@ describe('订阅 YAML 生成与链式注入校验', () => {
       '规则列表不得包含 198.18.0.0/15 DIRECT 规则',
     );
 
-    // 验证自定义规则优先级高于预设且高于 GEOIP/MATCH
+    // 验证国内域名规则随订阅下发，启动时不依赖远程规则源。
+    assert.equal(doc['rule-providers'], undefined);
     const stripeIdx = doc.rules.indexOf(`DOMAIN-SUFFIX,stripe.com,${GROUP_NAMES.RESIDENTIAL}`);
     const claudeCustomIdx = doc.rules.indexOf(`DOMAIN-SUFFIX,claude.ai,${GROUP_NAMES.UPSTREAM}`);
     const companyIdx = doc.rules.indexOf('DOMAIN-SUFFIX,iguming.net,DIRECT');
     const openaiIdx = doc.rules.indexOf(`DOMAIN-SUFFIX,openai.com,${GROUP_NAMES.SELECT}`);
+    const localCnIdx = doc.rules.indexOf('DOMAIN-SUFFIX,bilibili.com,DIRECT');
+    const browserLeaksPresetIdx = doc.rules.indexOf(`DOMAIN-SUFFIX,browserleaks.com,${GROUP_NAMES.SELECT}`);
+    const browserLeaksFallbackIdx = doc.rules.indexOf(`DOMAIN-SUFFIX,browserleaks.com,${GROUP_NAMES.FINAL}`);
+    const cnCdnIdx = doc.rules.indexOf('DOMAIN-SUFFIX,hdslb.com,DIRECT');
     const geoipIdx = doc.rules.indexOf('GEOIP,CN,DIRECT,no-resolve');
     const matchIdx = doc.rules.indexOf(`MATCH,${GROUP_NAMES.FINAL}`);
 
@@ -203,13 +209,35 @@ describe('订阅 YAML 生成与链式注入校验', () => {
     assert.ok(claudeCustomIdx > 0);
     assert.ok(stripeIdx < companyIdx);
     assert.ok(claudeCustomIdx < openaiIdx);
-    assert.ok(openaiIdx < geoipIdx);
+    assert.ok(openaiIdx < browserLeaksFallbackIdx);
+    assert.ok(browserLeaksPresetIdx > 0 && browserLeaksPresetIdx < browserLeaksFallbackIdx);
+    assert.ok(browserLeaksFallbackIdx < localCnIdx);
+    assert.ok(localCnIdx < cnCdnIdx);
+    assert.ok(cnCdnIdx < geoipIdx);
+    assert.ok(doc.rules.includes('DOMAIN-SUFFIX,360buyimg.com,DIRECT'));
     assert.ok(geoipIdx < matchIdx);
     // 确保 claude.ai 没有重复落入预设规则
     assert.equal(
       doc.rules.filter((r) => r.startsWith('DOMAIN-SUFFIX,claude.ai,')).length,
       1,
     );
+  });
+
+  it('关闭 IP 检测预设后使用最终策略，自定义规则仍然优先', () => {
+    const state = buildSampleState();
+    state.routing.presets.find((preset) => preset.id === 'ipcheck').enabled = false;
+    state.routing.customRules.push({
+      id: 'rule_ipcheck',
+      ruleType: 'DOMAIN',
+      pattern: 'whoami.akamai.net',
+      target: ROUTING_TARGETS.UPSTREAM,
+      enabled: true,
+    });
+    const { rules } = yaml.load(generateClashYaml(state));
+
+    assert.equal(rules.find((rule) => rule.startsWith('DOMAIN-SUFFIX,browserleaks.com,')), `DOMAIN-SUFFIX,browserleaks.com,${GROUP_NAMES.FINAL}`);
+    assert.equal(rules.find((rule) => rule.startsWith('DOMAIN-SUFFIX,ifconfig.cc,')), `DOMAIN-SUFFIX,ifconfig.cc,${GROUP_NAMES.FINAL}`);
+    assert.equal(rules.find((rule) => rule.startsWith('DOMAIN,whoami.akamai.net,')), `DOMAIN,whoami.akamai.net,${GROUP_NAMES.UPSTREAM}`);
   });
 
   it('内置 Claude 与 Google 默认走住宅出口，PayPal 等其余预设默认走节点选择且支持关键词模糊匹配', () => {
@@ -258,6 +286,8 @@ describe('订阅 YAML 生成与链式注入校验', () => {
     assert.ok(doc['proxy-groups'].some((g) => g.name === GROUP_NAMES.SELECT));
     assert.ok(doc.rules.includes(`DOMAIN-SUFFIX,stripe.com,${GROUP_NAMES.RESIDENTIAL}`));
     assert.ok(doc.rules.includes('DOMAIN-SUFFIX,iguming.net,DIRECT'));
+    assert.equal(doc['rule-providers'], undefined);
+    assert.equal(doc.rules.includes('DOMAIN-SUFFIX,hdslb.com,DIRECT'), false);
   });
 
   it('空节点状态下策略组自动填充 DIRECT 保证客户端 100% 可加载', () => {
